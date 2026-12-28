@@ -30,11 +30,14 @@ jobs:
           ln -sf "$SDK_ROOT/cmdline-tools/latest/bin/avdmanager" "$SDK_ROOT/tools/bin/avdmanager"
 
       - name: Build APK
+        env:
+          ANDROID_HOME: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
+          ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk-r25b
+          GRADLE_OPTS: -Dorg.gradle.daemon=false
         run: |
-          export ANDROID_HOME="$HOME/.buildozer/android/platform/android-sdk"
-          export ANDROID_SDK_ROOT="$ANDROID_HOME"
-          export ANDROIDSDK="$ANDROID_HOME"
-          export ANDROIDNDK="$HOME/.buildozer/android/platform/android-ndk-r25b"
+          buildozer android clean
           buildozer -v android debug
 
       - name: Upload APK

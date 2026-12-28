@@ -11,7 +11,7 @@ jobs:
       - name: Install system packages
         run: |
           sudo apt-get update
-          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev curl
+          sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf automake libtool libltdl-dev pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev curl
           pip3 install --break-system-packages --upgrade buildozer cython
 
       - name: Setup Android SDK & Build-Tools 34.0.0
@@ -35,6 +35,8 @@ jobs:
           ANDROID_SDK_ROOT: /home/runner/.buildozer/android/platform/android-sdk
           ANDROIDSDK: /home/runner/.buildozer/android/platform/android-sdk
           ANDROIDNDK: /home/runner/.buildozer/android/platform/android-ndk-r25b
+          ACLOCAL_PATH: /usr/share/aclocal
+          ACLOCAL: aclocal -I /usr/share/aclocal
           GRADLE_OPTS: -Dorg.gradle.daemon=false
         run: |
           buildozer -v android debug

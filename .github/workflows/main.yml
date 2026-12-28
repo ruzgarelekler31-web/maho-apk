@@ -14,9 +14,23 @@ jobs:
           sudo apt-get install -y git zip unzip openjdk-17-jdk python3-pip autoconf libtool pkg-config zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo6 cmake libffi-dev libssl-dev
           pip3 install --break-system-packages --upgrade buildozer cython
 
+      - name: Setup Android SDK & Build-Tools 34.0.0
+        run: |
+          SDK_ROOT="$HOME/.buildozer/android/platform/android-sdk"
+          mkdir -p "$SDK_ROOT/cmdline-tools"
+          curl -sSL -o /tmp/cmdtools.zip https://dl.google.com/android/repository/commandlinetools-linux-11076708_latest.zip
+          unzip -q /tmp/cmdtools.zip -d "$SDK_ROOT/cmdline-tools"
+          mv "$SDK_ROOT/cmdline-tools/cmdline-tools" "$SDK_ROOT/cmdline-tools/latest"
+          yes | "$SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" --sdk_root="$SDK_ROOT" \
+            "platform-tools" \
+            "platforms;android-34" \
+            "build-tools;34.0.0"
+
       - name: Build APK
         run: |
-          rm -rf .buildozer/android/platform/build-*/dists/*
+          export ANDROID_HOME="$HOME/.buildozer/android/platform/android-sdk"
+          export ANDROIDSDK="$ANDROID_HOME"
+          export ANDROIDNDK="$HOME/.buildozer/android/platform/android-ndk-r25b"
           buildozer -v android debug
 
       - name: Upload APK

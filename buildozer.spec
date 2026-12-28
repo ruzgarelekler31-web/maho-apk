@@ -15,7 +15,6 @@ android.permissions = INTERNET,RECORD_AUDIO
 android.api = 34
 android.minapi = 24
 android.ndk = 25b
-android.sdk = 34
 android.build_tools_version = 34.0.0
 android.accept_sdk_license = True
 android.archs = arm64-v8a
